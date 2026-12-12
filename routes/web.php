@@ -1,7 +1,21 @@
 <?php
 
+use App\Http\Controllers\DeparturesController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\NearbyController;
+use App\Http\Controllers\PlaceController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [SearchController::class, 'index'])->name('search');
+Route::get('/places', PlaceController::class)->name('places');
+Route::get('/trip', [TripController::class, 'search'])->name('trip.search');
+Route::get('/departures/{stopId}', [DeparturesController::class, 'show'])
+    ->where('stopId', '[^/]+')
+    ->name('departures.show');
+Route::get('/nearby', [NearbyController::class, 'show'])->name('nearby');
+Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
+Route::get('/locale/{locale}', LocaleController::class)->name('locale.switch');
