@@ -9,7 +9,7 @@
         "php": "^8.3",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
-        "sneakyx/motis-laravel-client": "dev-master"
+        "sneakyx/motis-laravel-client": "dev-main"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -83,8 +83,7 @@
             "url": "https://github.com/sneakyx/motis-php-client.git"
         },
         {
-            "type": "vcs",
-            "url": "https://github.com/sneakyx/motis-laravel-client.git"
+            "type": "vcs": "https://github.com/sneakyx/motis-laravel-client.git"
         }
     ]
 }
