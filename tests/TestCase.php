@@ -23,7 +23,7 @@ abstract class TestCase extends BaseTestCase
         $client = new MotisClient(
             'https://api.transitous.org',
             new GuzzleClient(['handler' => HandlerStack::create(new MockHandler($responses))]),
-            new HttpFactory(),
+            new HttpFactory,
         );
 
         $this->app->singleton(MotisManager::class, fn () => new MotisManager(

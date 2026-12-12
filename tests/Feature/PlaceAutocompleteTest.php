@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use GuzzleHttp\Psr7\Response;
 use Tests\TestCase;
 
 class PlaceAutocompleteTest extends TestCase
@@ -24,7 +25,7 @@ class PlaceAutocompleteTest extends TestCase
 
     public function test_returns_an_empty_list_when_the_api_fails(): void
     {
-        $this->fakeMotis([new \GuzzleHttp\Psr7\Response(500, ['Content-Type' => 'application/json'], '{}')]);
+        $this->fakeMotis([new Response(500, ['Content-Type' => 'application/json'], '{}')]);
 
         $this->get('/places?q=Alexanderplatz')
             ->assertOk()

@@ -10,10 +10,9 @@ use Illuminate\Http\Request;
 use Sneakyx\MotisLaravelClient\Facades\Motis;
 use Sneakyx\MotisPhpClient\Exception\MotisApiException;
 use Sneakyx\MotisPhpClient\Exception\MotisNetworkException;
-use Sneakyx\MotisPhpClient\MotisClient;
 use Sneakyx\MotisPhpClient\Model\Itinerary;
 use Sneakyx\MotisPhpClient\Model\Leg;
-use Throwable;
+use Sneakyx\MotisPhpClient\MotisClient;
 
 class TripController extends Controller
 {
