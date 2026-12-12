@@ -83,7 +83,8 @@
             "url": "https://github.com/sneakyx/motis-php-client.git"
         },
         {
-            "type": "vcs": "https://github.com/sneakyx/motis-laravel-client.git"
+            "type": "vcs",
+            "url": "https://github.com/sneakyx/motis-laravel-client.git"
         }
     ]
 }
