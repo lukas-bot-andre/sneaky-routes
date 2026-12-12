@@ -1,47 +1,35 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# AGENTS.md
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Guidance for AI coding agents (Claude Code, Codex, Cursor, …) working on
+sneaky-routes.
 
-## Prerequisites
+## Project
 
-Verify that PHP and Composer are available:
+sneaky-routes is a Laravel web app providing public transport routing via a
+MOTIS server (default: Transitous). The MOTIS integration lives in the sibling
+packages `sneakyx/motis-php-client` and `sneakyx/motis-laravel-client`,
+installed as VCS repositories (`minimum-stability: dev`, `prefer-stable: true`).
 
-```sh
-php -v
-composer -V
-```
+## Conventions
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+- All repository content (code comments, commits, issues, PRs, docs) is
+  written in English.
+- Branch names follow `<issue-number>-<short-slug>`.
+- Pull requests must reference the issue they close ("Closes #n"); a maintainer
+  reviews and merges.
+- PHP 8.3+, Laravel 13. Code style is enforced by Pint.
+- The app version comes from `config('sneakyroutes.version')` (env `APP_VERSION`).
 
-macOS:
+## Testing
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
+- `vendor/bin/phpunit` must pass; keep coverage of `app/` at 80% or above.
+- Feature tests mock the MOTIS API with recorded fixtures in `tests/fixtures`.
+- Never make live API calls from tests.
 
-Windows PowerShell:
+## UI
 
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- Blade views live in `resources/views`, shared layout in
+  `resources/views/layouts/app.blade.php`.
+- Translations live in `lang/{en,de,fr,es}/app.php`; add new keys to all four.
+- Frontend assets are plain CSS/JS in `public/` — there is no build step on
+  purpose. Keep it that way unless a maintainer decides otherwise.
