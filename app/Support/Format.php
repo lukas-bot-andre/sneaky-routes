@@ -96,6 +96,6 @@ final class Format
             return round($meters).' '.trans('app.common.m');
         }
 
-        return trans('app.common.km', ['distance' => round($meters / 100, 1) / 10]);
+        return trans('app.common.km', ['distance' => number_format($meters / 1000, 1)]);
     }
 }

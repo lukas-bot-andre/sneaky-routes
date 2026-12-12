@@ -36,6 +36,7 @@ class NearbyTest extends TestCase
     public function test_validates_partial_coordinates(): void
     {
         $this->get('/nearby?lat=52.52')
-            ->assertStatus(422);
+            ->assertStatus(302)
+            ->assertSessionHasErrors('lon');
     }
 }

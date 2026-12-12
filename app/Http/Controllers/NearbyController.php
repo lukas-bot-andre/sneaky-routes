@@ -14,12 +14,12 @@ class NearbyController extends Controller
     public function show(Request $request): View
     {
         $validated = $request->validate([
-            'lat' => ['sometimes', 'required', 'numeric', 'between:-90,90'],
-            'lon' => ['sometimes', 'required', 'numeric', 'between:-180,180'],
+            'lat' => ['required_with:lon', 'numeric', 'between:-90,90'],
+            'lon' => ['required_with:lat', 'numeric', 'between:-180,180'],
         ]);
 
-        if (! array_key_exists('lat', $validated) || ! array_key_exists('lon', $validated)) {
-            return view('nearby.index');
+        if (! array_key_exists('lat', $validated)) {
+            return view('nearby.index', ['stops' => null, 'error' => null]);
         }
 
         $stops = [];

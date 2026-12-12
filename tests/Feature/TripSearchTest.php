@@ -45,6 +45,7 @@ class TripSearchTest extends TestCase
     public function test_validates_coordinates(): void
     {
         $this->get('/trip?from=A&from_lat=99&from_lon=13.41&to=B&to_lat=52.54&to_lon=13.43')
-            ->assertStatus(422);
+            ->assertStatus(302)
+            ->assertSessionHasErrors('from_lat');
     }
 }
