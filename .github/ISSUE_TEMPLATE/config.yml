@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussions
+    url: https://github.com/lukas-bot-andre/sneaky-routes/discussions
+    about: Please ask questions here instead of opening an issue.
