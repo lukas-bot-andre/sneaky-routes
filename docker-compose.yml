@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: sneaky-routes
+    restart: unless-stopped
+    ports:
+      - "${SNEAKY_ROUTES_PORT:-8080}:80"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"

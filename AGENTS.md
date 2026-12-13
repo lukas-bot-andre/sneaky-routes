@@ -28,6 +28,16 @@ installed as VCS repositories (`minimum-stability: dev`, `prefer-stable: true`).
   (manifest, service worker shell list, bundled assets); it runs in CI too.
 - Never make live API calls from tests.
 
+## Deployment
+
+- Three supported setups, all documented in `docs/deployment.md` and README:
+  `install.sh` (Debian server, the supported production path), Docker
+  (`docker compose up -d --build`) and ddev (development).
+- `install.sh` is idempotent; `.env` is only created when missing and never
+  overwritten. Certificates are re-installed with `certbot --keep-until-expiring`.
+- When adding public files that the Docker image needs, check `.dockerignore`
+  (note: `/vendor` is anchored; `public/vendor` must stay in the build context).
+
 ## UI
 
 - Blade views live in `resources/views`, shared layout in

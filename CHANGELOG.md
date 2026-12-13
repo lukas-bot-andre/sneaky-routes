@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Frontend test suite (`node --test tests/frontend/`) covering the pure
   helpers in `public/js/core.js` and the PWA wiring, run in CI as a dedicated
   job alongside the PHP matrix.
+- Deployment: `Dockerfile` + `docker-compose.yml`, ddev configuration
+  (`.ddev/config.yaml`, SQLite, no database container), and an idempotent
+  single-command installer for Debian servers (`install.sh`), documented in
+  `docs/deployment.md`.
 
 ### Security
 

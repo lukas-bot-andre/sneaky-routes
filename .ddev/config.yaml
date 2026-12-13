@@ -1,0 +1,18 @@
+name: sneaky-routes
+type: laravel
+docroot: public
+php_version: "8.3"
+composer_version: "2"
+webserver_type: nginx-fpm
+
+# The app uses SQLite; no database container is needed.
+omit_containers:
+  - db
+  - ddev-ssh-agent
+
+# Keep the router off well-known ports so it coexists with other local
+# services. Adjust or remove when 8080/8443 are free on your machine.
+router_http_port: "8080"
+router_https_port: "8443"
+
+use_dns_when_possible: false
