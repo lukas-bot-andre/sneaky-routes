@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'version' => env('APP_VERSION', '0.2.0'),
+    'version' => env('APP_VERSION', '0.3.0'),
 
     'repo_url' => 'https://github.com/lukas-bot-andre/sneaky-routes',
 

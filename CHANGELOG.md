@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+### Added
+
+- Android packaging via NativePHP for Mobile v4: the complete Laravel app runs
+  on-device inside a full-screen web view (`WebViewScreen`, `routes/mobile.php`).
+- Local NativePHP plugin declaring the geolocation permissions for the mobile
+  builds (Android `ACCESS_COARSE_LOCATION`/`ACCESS_FINE_LOCATION`, iOS usage description).
+- GitHub Actions workflow producing a signed debug APK artifact on version
+  tags and on demand, using first-party setup actions only.
+- Documentation for local mobile builds, configuration and security notes
+  (docs/nativephp.md).
+- Feature tests covering the native screen, route registration, plugin
+  discovery and the permission manifest.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

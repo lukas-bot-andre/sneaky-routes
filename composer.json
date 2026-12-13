@@ -12,9 +12,11 @@
     ],
     "license": "AGPL-3.0-only",
     "require": {
-        "php": "^8.3",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "nativephp/mobile": "^4.9",
+        "php": "^8.3",
+        "sneakyroutes/mobile-permissions": "^0.3",
         "sneakyx/motis-laravel-client": "dev-main"
     },
     "require-dev": {
@@ -94,6 +96,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/sneakyx/motis-laravel-client.git"
+        },
+        {
+            "type": "path",
+            "url": "plugins/sneakyroutes-mobile"
         }
     ]
 }
