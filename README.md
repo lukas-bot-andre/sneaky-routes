@@ -22,23 +22,6 @@ and needs no per-provider API maintenance.
 - UI in English, German, French and Spanish
 - No accounts, no tracking, no ads
 
-## Progressive web app
-
-sneaky-routes can be installed like a native app ("Add to home screen" /
-"Install app" in the browser). A service worker precaches the app shell and
-caches OpenStreetMap tiles, so visited pages and map sections keep working
-offline; new searches require a connection and fall back to an offline page.
-
-Service workers require a secure context: the PWA works on `https://` and on
-`http://localhost`. When serving the app over plain http on another host, the
-install and offline features are silently unavailable.
-
-## Requirements
-
-- PHP 8.3+ with the usual Laravel extensions
-- Composer
-- SQLite (default) or any other database supported by Laravel
-
 ## Quickstart
 
 ```bash
@@ -54,6 +37,42 @@ php artisan serve
 
 Then open <http://localhost:8000> in your browser.
 
+## Running with Docker
+
+```bash
+docker compose up -d --build
+```
+
+Then open <http://localhost:8080>. Change the host port with
+`SNEAKY_ROUTES_PORT=9000 docker compose up -d --build`. The image is stateless
+by design; sneaky-routes stores no user data.
+
+## Running with ddev (development)
+
+```bash
+ddev start
+ddev composer install
+ddev artisan key:generate
+ddev artisan migrate
+```
+
+Then open <http://sneaky-routes.ddev.site:8080>. The ddev router uses ports
+8080/8443 (see `.ddev/config.yaml`) so it coexists with other local services;
+the project uses SQLite, so no database container is started.
+
+## Running on a server (single command)
+
+On a fresh Debian server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lukas-bot-andre/sneaky-routes/main/install.sh \
+  | bash -s -- --domain=routes.example.com
+```
+
+The installer (nginx, PHP-FPM, SQLite, certbot, ufw) is idempotent and doubles
+as the update path. Details, Docker/ddev notes and troubleshooting live in
+[docs/deployment.md](docs/deployment.md).
+
 ## Configuration
 
 All configuration lives in `.env`:
@@ -67,6 +86,17 @@ All configuration lives in `.env`:
 
 The MOTIS server can also be switched at runtime on the settings page; the
 override is stored in the session and takes precedence over `MOTIS_BASE_URL`.
+
+## Progressive web app
+
+sneaky-routes can be installed like a native app ("Add to home screen" /
+"Install app" in the browser). A service worker precaches the app shell and
+caches OpenStreetMap tiles, so visited pages and map sections keep working
+offline; new searches require a connection and fall back to an offline page.
+
+Service workers require a secure context: the PWA works on `https://` and on
+`http://localhost`. When serving the app over plain http on another host, the
+install and offline features are silently unavailable.
 
 ## Testing
 
