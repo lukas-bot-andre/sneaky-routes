@@ -1,0 +1,29 @@
+name: Bug report
+description: Report something that is broken in sneaky-routes
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Which page or feature is affected?
+      placeholder: e.g. trip search, departures, nearby, settings
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, UI language, app version from the footer and, if you run your own instance, the configured MOTIS_BASE_URL.
+    validations:
+      required: true

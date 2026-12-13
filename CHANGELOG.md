@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Trip search against a MOTIS server (default: Transitous) with departure time,
+  arrive-by mode and interactive Leaflet map of the route.
+- Place autocomplete for stops, addresses and points of interest.
+- Departure boards with real-time delays, cancellations and tracks.
+- Nearby-stop search via browser geolocation or manual coordinates.
+- Settings page with a configurable MOTIS server URL, health check and
+  session-based override of `.env` configuration.
+- UI translations for English, German, French and Spanish.
+- PHPUnit test suite with recorded API fixtures and GitHub Actions CI.
+
+
+### Security
+
+- Security headers on all responses (Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy).
+- SSRF guard on the settings page: only public http(s) MOTIS base URLs are accepted; opt-in for private addresses via `MOTIS_ALLOW_PRIVATE_BASE_URLS`.
+- Rate limiting for place autocomplete (60/min) and trip search (30/min).
+- SECURITY.md with a private vulnerability reporting policy.
+
+### Fixed
+
+- Times and dates are rendered in the timezone carried by the MOTIS response instead of the server timezone.
+
