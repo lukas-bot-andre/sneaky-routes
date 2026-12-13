@@ -1,0 +1,14 @@
+{
+    "namespace": "SneakyroutesMobilePermissions",
+    "android": {
+        "permissions": [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.ACCESS_FINE_LOCATION"
+        ]
+    },
+    "ios": {
+        "info_plist": {
+            "NSLocationWhenInUseUsageDescription": "Sneaky Routes uses your location to find nearby stops and to plan trips from your current position."
+        }
+    }
+}

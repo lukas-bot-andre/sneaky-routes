@@ -18,6 +18,9 @@ WORKDIR /var/www/html
 
 # Install dependencies first so this layer caches independently of the app code.
 COPY composer.json composer.lock ./
+# The composer.json references plugins/sneakyroutes-mobile as a path repository,
+# so it must exist before composer install resolves the lock file.
+COPY plugins/ plugins/
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts --no-progress
 
 COPY . .

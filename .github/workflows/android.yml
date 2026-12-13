@@ -1,0 +1,119 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Debug APK (NativePHP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      ANDROID_API_LEVEL: "36"
+      ANDROID_BUILD_TOOLS: "36.0.0"
+      ANDROID_NDK: "27.0.12077973"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, intl, zip, pcntl, pdo_sqlite, gd, dom, simplexml
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-${ANDROID_API_LEVEL}" "build-tools;${ANDROID_BUILD_TOOLS}" "cmake;3.22.1" "ndk;${ANDROID_NDK}"
+
+      - name: Cache Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: android-gradle-${{ env.ANDROID_API_LEVEL }}-${{ env.ANDROID_BUILD_TOOLS }}-${{ env.ANDROID_NDK }}
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Build frontend assets
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Prepare build environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          APP_VERSION="$(grep "^APP_VERSION=" .env.example | cut -d= -f2-)"
+          # The packaged app runs fully on-device. File drivers avoid the
+          # database entirely, so the APK needs no sqlite file or migration.
+          {
+            echo ""
+            echo "APP_ENV=production"
+            echo "APP_DEBUG=false"
+            echo "NATIVEPHP_APP_VERSION=${APP_VERSION}"
+            echo "SESSION_DRIVER=file"
+            echo "CACHE_STORE=file"
+            echo "QUEUE_CONNECTION=sync"
+            echo "NATIVEPHP_RUNNING=true"
+          } >> .env
+
+      - name: Generate debug signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/sneaky-routes-debug.keystore" \
+            -storepass changeit -keypass changeit \
+            -alias debug -keyalg RSA -keysize 2048 -validity 1 \
+            -dname "CN=sneaky-routes debug build"
+
+      - name: Install native Android project
+        run: php artisan native:install android --no-interaction
+
+      - name: Build signed debug APK
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/sneaky-routes-debug.keystore
+          ANDROID_KEYSTORE_PASSWORD: changeit
+          ANDROID_KEY_ALIAS: debug
+          ANDROID_KEY_PASSWORD: changeit
+        run: |
+          mkdir -p "$RUNNER_TEMP/apk"
+          php artisan native:package android \
+            --build-type=release \
+            --output="$RUNNER_TEMP/apk" \
+            --no-tty --no-interaction
+
+      - name: Print NativePHP build log
+        if: failure()
+        run: |
+          for log in nativephp/android-build.log storage/logs/laravel.log; do
+            if [ -f "$log" ]; then echo "--- $log ---"; tail -n 200 "$log"; fi
+          done
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sneaky-routes-debug-apk
+          path: ${{ runner.temp }}/apk/*.apk
+          if-no-files-found: error

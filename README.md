@@ -98,6 +98,18 @@ Service workers require a secure context: the PWA works on `https://` and on
 `http://localhost`. When serving the app over plain http on another host, the
 install and offline features are silently unavailable.
 
+
+## Android app (NativePHP)
+
+sneaky-routes can be packaged as an Android app with
+[NativePHP for Mobile](https://nativephp.com/docs/mobile/4/). The app embeds
+the complete Laravel runtime and this codebase, serves the existing web
+application inside a full-screen web view, and declares the geolocation
+permissions in the Android manifest. A GitHub Actions workflow builds a
+debug APK on every version tag (Actions -> Android APK) or on demand.
+See [docs/nativephp.md](docs/nativephp.md) for local builds, configuration
+and security notes.
+
 ## Testing
 
 ```bash
@@ -119,7 +131,6 @@ The UI is translated into English, German, French and Spanish
 
 ## Roadmap
 
-- NativePHP wrapper for Android
 - User-Agent configuration in the upstream motis-php-client
 - Favorites and recent searches
 - Browser speech recognition for input fields
