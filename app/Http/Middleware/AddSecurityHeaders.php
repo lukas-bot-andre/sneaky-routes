@@ -8,17 +8,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Sets defensive browser headers on every web response, including a strict
- * Content-Security-Policy that only allows the known asset origins.
+ * Content-Security-Policy. All app assets are served from the same origin
+ * (Font Awesome and Leaflet are bundled locally); the only third-party
+ * origins are OpenStreetMap tiles and tile images. style-src keeps
+ * 'unsafe-inline' because trip line badges carry route colors delivered by
+ * the MOTIS API as inline style attributes.
  */
 class AddSecurityHeaders
 {
     private const CONTENT_SECURITY_POLICY =
         "default-src 'self'; "
-        ."script-src 'self' https://unpkg.com; "
-        ."style-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; "
-        .'font-src https://cdnjs.cloudflare.com; '
-        ."img-src 'self' https://tile.openstreetmap.org https://unpkg.com data:; "
+        ."script-src 'self'; "
+        ."style-src 'self' 'unsafe-inline'; "
+        ."font-src 'self'; "
+        ."img-src 'self' data: https://tile.openstreetmap.org; "
         ."connect-src 'self'; "
+        ."manifest-src 'self'; "
+        ."worker-src 'self'; "
         ."frame-ancestors 'none'; "
         ."base-uri 'self'; "
         ."form-action 'self'";

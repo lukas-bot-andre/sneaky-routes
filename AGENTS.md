@@ -24,6 +24,8 @@ installed as VCS repositories (`minimum-stability: dev`, `prefer-stable: true`).
 
 - `vendor/bin/phpunit` must pass; keep coverage of `app/` at 80% or above.
 - Feature tests mock the MOTIS API with recorded fixtures in `tests/fixtures`.
+- `node --test tests/frontend/` covers the pure JS helpers and the PWA wiring
+  (manifest, service worker shell list, bundled assets); it runs in CI too.
 - Never make live API calls from tests.
 
 ## UI
@@ -33,3 +35,10 @@ installed as VCS repositories (`minimum-stability: dev`, `prefer-stable: true`).
 - Translations live in `lang/{en,de,fr,es}/app.php`; add new keys to all four.
 - Frontend assets are plain CSS/JS in `public/` — there is no build step on
   purpose. Keep it that way unless a maintainer decides otherwise.
+- Frontend logic that is pure (no DOM access) belongs in `public/js/core.js`
+  so it can be imported by the browser and by the Node test suite.
+- `public/vendor/` contains pinned third-party assets (Leaflet 1.9.4,
+  Font Awesome 6.7.2) committed to the repo; update them deliberately.
+- `public/sw.js` precaches the shell listed in `SHELL_ASSETS`; bump its
+  `VERSION` constant whenever shipped assets change, so clients pick up a
+  fresh cache.

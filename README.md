@@ -18,8 +18,20 @@ and needs no per-provider API maintenance.
 - Departure boards with real-time delays and cancellations
 - Nearby-stop search via browser geolocation or manual coordinates
 - Configurable MOTIS server (default: the public Transitous instance)
+- Installable PWA: offline app shell, cached map tiles, offline fallback page
 - UI in English, German, French and Spanish
 - No accounts, no tracking, no ads
+
+## Progressive web app
+
+sneaky-routes can be installed like a native app ("Add to home screen" /
+"Install app" in the browser). A service worker precaches the app shell and
+caches OpenStreetMap tiles, so visited pages and map sections keep working
+offline; new searches require a connection and fall back to an offline page.
+
+Service workers require a secure context: the PWA works on `https://` and on
+`http://localhost`. When serving the app over plain http on another host, the
+install and offline features are silently unavailable.
 
 ## Requirements
 
@@ -61,10 +73,14 @@ override is stored in the session and takes precedence over `MOTIS_BASE_URL`.
 ```bash
 composer install
 vendor/bin/phpunit --coverage-text
+node --test tests/frontend/
 ```
 
-The test suite mocks the MOTIS API with recorded response fixtures from
-`tests/fixtures`, so it needs no network access.
+The PHP suite mocks the MOTIS API with recorded response fixtures from
+`tests/fixtures`. The frontend suite covers the pure helpers in
+`public/js/core.js` (polyline decoding, debounce, autocomplete URLs) and the
+PWA wiring (manifest, service worker, bundled assets). Neither suite needs
+network access.
 
 ## Translations
 
@@ -75,16 +91,15 @@ The UI is translated into English, German, French and Spanish
 
 - NativePHP wrapper for Android
 - User-Agent configuration in the upstream motis-php-client
-- PWA: installable app with an offline shell
 - Favorites and recent searches
-- Bundle Font Awesome and Leaflet locally instead of loading them from a CDN
-- Docker/ddev setup documentation
-
+- Browser speech recognition for input fields
 
 ## Security
 
 - All responses carry `Content-Security-Policy`, `X-Content-Type-Options`,
-  `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
+  `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers. The CSP
+  only allows self-hosted assets: Font Awesome and Leaflet are bundled locally,
+  the sole third-party origin is OpenStreetMap map tiles.
 - The MOTIS base URL configured on the settings page must be a public http(s)
   URL; private and loopback addresses are rejected (SSRF guard). For local
   MOTIS instances set `MOTIS_ALLOW_PRIVATE_BASE_URLS=true` - do not enable
@@ -100,6 +115,10 @@ The UI is translated into English, German, French and Spanish
 ## License
 
 Published under `AGPL-3.0-only`. See [LICENSE](LICENSE).
+
+The bundled frontend assets keep their own licenses: Leaflet
+(BSD-2-Clause) and Font Awesome Free (icons: CC BY 4.0, fonts: SIL OFL 1.1,
+code: MIT) in `public/vendor/`.
 
 ## Credits
 

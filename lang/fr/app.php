@@ -84,4 +84,9 @@ return [
         'data' => 'Données de calcul par',
         'license' => 'AGPL-3.0',
     ],
+
+    'offline' => [
+        'title' => 'Hors ligne',
+        'message' => 'Vous êtes hors ligne. Les pages en cache restent disponibles ; les nouvelles recherches nécessitent une connexion Internet.',
+    ],
 ];
