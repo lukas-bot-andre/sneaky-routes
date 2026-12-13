@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use DateTimeImmutable;
 use DateTimeInterface;
+use Exception;
 use Stringable;
 
 /**
@@ -10,18 +12,23 @@ use Stringable;
  */
 final class Format
 {
+    /**
+     * Renders the time in the timezone carried by the value itself (MOTIS
+     * returns ISO 8601 timestamps with offsets) instead of converting it
+     * into the server timezone.
+     */
     public static function time(mixed $value): string
     {
-        $timestamp = self::timestamp($value);
+        $date = self::toDateTime($value);
 
-        return $timestamp === null ? '' : date('H:i', $timestamp);
+        return $date === null ? '' : $date->format('H:i');
     }
 
     public static function date(mixed $value): string
     {
-        $timestamp = self::timestamp($value);
+        $date = self::toDateTime($value);
 
-        return $timestamp === null ? '' : date('D, j M Y', $timestamp);
+        return $date === null ? '' : $date->format('D, j M Y');
     }
 
     /**
@@ -66,21 +73,7 @@ final class Format
 
     public static function timestamp(mixed $value): ?int
     {
-        if ($value === null || $value === '' || $value === false) {
-            return null;
-        }
-
-        if ($value instanceof DateTimeInterface) {
-            return $value->getTimestamp();
-        }
-
-        if ($value instanceof Stringable || is_string($value) || is_numeric($value)) {
-            $parsed = strtotime((string) $value);
-
-            return $parsed === false ? null : $parsed;
-        }
-
-        return null;
+        return self::toDateTime($value)?->getTimestamp();
     }
 
     /**
@@ -97,5 +90,36 @@ final class Format
         }
 
         return trans('app.common.km', ['distance' => number_format($meters / 1000, 1)]);
+    }
+
+    private static function toDateTime(mixed $value): ?DateTimeInterface
+    {
+        if ($value instanceof DateTimeInterface) {
+            return $value;
+        }
+
+        if ($value instanceof Stringable || is_string($value)) {
+            $string = trim((string) $value);
+
+            if ($string === '') {
+                return null;
+            }
+
+            try {
+                return new DateTimeImmutable($string);
+            } catch (Exception) {
+                return null;
+            }
+        }
+
+        if (is_numeric($value)) {
+            try {
+                return new DateTimeImmutable('@'.$value);
+            } catch (Exception) {
+                return null;
+            }
+        }
+
+        return null;
     }
 }

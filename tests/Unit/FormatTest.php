@@ -20,6 +20,12 @@ class FormatTest extends TestCase
         $this->assertSame('', Format::time(''));
     }
 
+    public function test_time_uses_the_timezone_of_the_value(): void
+    {
+        $this->assertSame('14:30', Format::time('2026-12-13T14:30:00+05:00'));
+        $this->assertSame('14:30', Format::time(new DateTimeImmutable('2026-12-13T14:30:00-08:00')));
+    }
+
     public function test_duration(): void
     {
         $this->assertSame('45 min', Format::duration(2700));
