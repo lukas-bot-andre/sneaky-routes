@@ -84,4 +84,9 @@ return [
         'data' => 'Datos de rutas de',
         'license' => 'AGPL-3.0',
     ],
+
+    'offline' => [
+        'title' => 'Sin conexión',
+        'message' => 'Estás sin conexión. Las páginas en caché siguen disponibles; las nuevas búsquedas requieren conexión a internet.',
+    ],
 ];

@@ -84,4 +84,9 @@ return [
         'data' => 'Routing-Daten von',
         'license' => 'AGPL-3.0',
     ],
+
+    'offline' => [
+        'title' => 'Offline',
+        'message' => 'Du bist offline. Zwischengespeicherte Seiten bleiben verfügbar; neue Suchen benötigen eine Internetverbindung.',
+    ],
 ];

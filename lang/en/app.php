@@ -84,4 +84,9 @@ return [
         'data' => 'Routing data by',
         'license' => 'AGPL-3.0',
     ],
+
+    'offline' => [
+        'title' => 'Offline',
+        'message' => 'You are offline. Cached pages stay available; new searches need an internet connection.',
+    ],
 ];

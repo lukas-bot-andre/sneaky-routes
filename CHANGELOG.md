@@ -18,7 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   session-based override of `.env` configuration.
 - UI translations for English, German, French and Spanish.
 - PHPUnit test suite with recorded API fixtures and GitHub Actions CI.
-
+- Installable progressive web app: web app manifest, generated icons and a
+  service worker that precaches the app shell, caches OpenStreetMap tiles and
+  serves an `/offline` fallback page (translated into all four UI languages).
+- Font Awesome 6.7.2 and Leaflet 1.9.4 are bundled locally under
+  `public/vendor/` instead of being loaded from CDNs.
+- Frontend test suite (`node --test tests/frontend/`) covering the pure
+  helpers in `public/js/core.js` and the PWA wiring, run in CI as a dedicated
+  job alongside the PHP matrix.
 
 ### Security
 
@@ -26,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SSRF guard on the settings page: only public http(s) MOTIS base URLs are accepted; opt-in for private addresses via `MOTIS_ALLOW_PRIVATE_BASE_URLS`.
 - Rate limiting for place autocomplete (60/min) and trip search (30/min).
 - SECURITY.md with a private vulnerability reporting policy.
+- Content-Security-Policy tightened to self-hosted assets only after bundling
+  Font Awesome and Leaflet locally; `unpkg.com` and `cdnjs.cloudflare.com` are
+  no longer allowed origins.
 
 ### Fixed
 

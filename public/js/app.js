@@ -1,22 +1,22 @@
+import {
+    TILE_URL,
+    TILE_ATTRIBUTION,
+    debounce,
+    buildPlacesUrl,
+    decodePolyline,
+    legColor
+} from './core.js';
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {
+            /* Offline support is a progressive enhancement; ignore failures. */
+        });
+    });
+}
+
 (function () {
     'use strict';
-
-    var TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-    var TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-    var WALK_COLOR = '#3d78c8';
-    var TRANSIT_COLOR = '#c0392b';
-
-    function debounce(fn, wait) {
-        var timer = null;
-        return function () {
-            var context = this;
-            var args = arguments;
-            window.clearTimeout(timer);
-            timer = window.setTimeout(function () {
-                fn.apply(context, args);
-            }, wait);
-        };
-    }
 
     function setupAutocomplete(field) {
         var input = field.querySelector('input[type="text"]');
@@ -89,11 +89,12 @@
         }
 
         var search = debounce(function (query) {
-            if (query.trim().length < 2) {
+            var url = buildPlacesUrl(query);
+            if (url === null) {
                 close();
                 return;
             }
-            window.fetch('/places?q=' + encodeURIComponent(query.trim()), {
+            window.fetch(url, {
                 headers: { Accept: 'application/json' }
             }).then(function (response) {
                 return response.ok ? response.json() : [];
@@ -198,56 +199,6 @@
                 timeout: 10000
             });
         });
-    }
-
-    function decodePolyline(encoded) {
-        var coordinates = [];
-        var index = 0;
-        var lat = 0;
-        var lng = 0;
-        var factor = 100000;
-
-        while (index < encoded.length) {
-            var byte = 0;
-            var shift = 0;
-            var result = 0;
-
-            do {
-                byte = encoded.charCodeAt(index) - 63;
-                result |= (byte & 0x1f) << shift;
-                shift += 5;
-                index += 1;
-            } while (byte >= 0x20);
-
-            lat += (result & 1) ? ~(result >> 1) : (result >> 1);
-
-            byte = 0;
-            shift = 0;
-            result = 0;
-
-            do {
-                byte = encoded.charCodeAt(index) - 63;
-                result |= (byte & 0x1f) << shift;
-                shift += 5;
-                index += 1;
-            } while (byte >= 0x20);
-
-            lng += (result & 1) ? ~(result >> 1) : (result >> 1);
-
-            coordinates.push([lat / factor, lng / factor]);
-        }
-
-        return coordinates;
-    }
-
-    function legColor(leg) {
-        if (leg.color) {
-            return leg.color.charAt(0) === '#' ? leg.color : '#' + leg.color;
-        }
-        if (leg.mode === 'WALK') {
-            return WALK_COLOR;
-        }
-        return TRANSIT_COLOR;
     }
 
     function setupMap() {

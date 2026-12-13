@@ -19,3 +19,9 @@ Route::get('/nearby', [NearbyController::class, 'show'])->name('nearby');
 Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
 Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
 Route::get('/locale/{locale}', LocaleController::class)->name('locale.switch');
+
+/*
+ * Offline fallback page served by the service worker when the network is
+ * unreachable. It uses the regular layout so the shell stays recognizable.
+ */
+Route::view('/offline', 'offline')->name('offline');
