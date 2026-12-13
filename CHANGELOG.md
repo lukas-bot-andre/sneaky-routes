@@ -18,3 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   session-based override of `.env` configuration.
 - UI translations for English, German, French and Spanish.
 - PHPUnit test suite with recorded API fixtures and GitHub Actions CI.
+
+
+### Security
+
+- Security headers on all responses (Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy).
+- SSRF guard on the settings page: only public http(s) MOTIS base URLs are accepted; opt-in for private addresses via `MOTIS_ALLOW_PRIVATE_BASE_URLS`.
+- Rate limiting for place autocomplete (60/min) and trip search (30/min).
+- SECURITY.md with a private vulnerability reporting policy.
+
+### Fixed
+
+- Times and dates are rendered in the timezone carried by the MOTIS response instead of the server timezone.
+

@@ -23,6 +23,13 @@ class PlaceAutocompleteTest extends TestCase
             ->assertExactJson([]);
     }
 
+    public function test_returns_an_empty_list_for_overlong_queries(): void
+    {
+        $this->get('/places?q='.str_repeat('a', 201))
+            ->assertOk()
+            ->assertExactJson([]);
+    }
+
     public function test_returns_an_empty_list_when_the_api_fails(): void
     {
         $this->fakeMotis([new Response(500, ['Content-Type' => 'application/json'], '{}')]);

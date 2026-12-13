@@ -51,6 +51,7 @@ All configuration lives in `.env`:
 | `APP_NAME` | `sneaky-routes` | App name shown in the UI |
 | `APP_VERSION` | `0.1.0` | Version shown in the footer |
 | `MOTIS_BASE_URL` | `https://api.transitous.org` | MOTIS server used for all lookups |
+| `MOTIS_ALLOW_PRIVATE_BASE_URLS` | `false` | Allow private/loopback MOTIS base URLs on the settings page (local instances only) |
 
 The MOTIS server can also be switched at runtime on the settings page; the
 override is stored in the session and takes precedence over `MOTIS_BASE_URL`.
@@ -78,6 +79,23 @@ The UI is translated into English, German, French and Spanish
 - Favorites and recent searches
 - Bundle Font Awesome and Leaflet locally instead of loading them from a CDN
 - Docker/ddev setup documentation
+
+
+## Security
+
+- All responses carry `Content-Security-Policy`, `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
+- The MOTIS base URL configured on the settings page must be a public http(s)
+  URL; private and loopback addresses are rejected (SSRF guard). For local
+  MOTIS instances set `MOTIS_ALLOW_PRIVATE_BASE_URLS=true` - do not enable
+  this on public deployments.
+- Place autocomplete and trip search are rate limited (60 and 30 requests
+  per minute per client).
+- No accounts, no tracking cookies, no analytics; the only cookie is the
+  session cookie.
+- Please report vulnerabilities via
+  [private vulnerability reporting](https://github.com/lukas-bot-andre/sneaky-routes/security/advisories/new),
+  see [SECURITY.md](SECURITY.md).
 
 ## License
 

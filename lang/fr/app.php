@@ -76,6 +76,7 @@ return [
         'unhealthy' => 'injoignable',
         'base_url' => 'URL de base du serveur',
         'reset' => 'Rétablir la valeur par défaut',
+        'base_url_blocked' => 'Cette adresse de serveur n’est pas autorisée. Seules les adresses http(s) publiques peuvent être saisies ici.',
         'saved' => 'Paramètres enregistrés.',
         'language_heading' => 'Langue',
     ],

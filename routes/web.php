@@ -10,8 +10,8 @@ use App\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SearchController::class, 'index'])->name('search');
-Route::get('/places', PlaceController::class)->name('places');
-Route::get('/trip', [TripController::class, 'search'])->name('trip.search');
+Route::get('/places', PlaceController::class)->middleware('throttle:places')->name('places');
+Route::get('/trip', [TripController::class, 'search'])->middleware('throttle:trips')->name('trip.search');
 Route::get('/departures/{stopId}', [DeparturesController::class, 'show'])
     ->where('stopId', '[^/]+')
     ->name('departures.show');

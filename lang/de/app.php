@@ -76,6 +76,7 @@ return [
         'unhealthy' => 'nicht erreichbar',
         'base_url' => 'Server-Basis-URL',
         'reset' => 'Auf Standard zurücksetzen',
+        'base_url_blocked' => 'Diese Serveradresse ist nicht erlaubt. Hier können nur öffentliche http(s)-Adressen eingetragen werden.',
         'saved' => 'Einstellungen gespeichert.',
         'language_heading' => 'Sprache',
     ],

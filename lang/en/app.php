@@ -76,6 +76,7 @@ return [
         'unhealthy' => 'unreachable',
         'base_url' => 'Server base URL',
         'reset' => 'Reset to default',
+        'base_url_blocked' => 'This server address is not allowed. Only public http(s) URLs can be set here.',
         'saved' => 'Settings saved.',
         'language_heading' => 'Language',
     ],

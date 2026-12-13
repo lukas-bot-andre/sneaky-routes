@@ -48,6 +48,33 @@ class SettingsTest extends TestCase
             ->assertSessionHasErrors('motis_base_url');
     }
 
+    public function test_rejects_private_base_urls_by_default(): void
+    {
+        $this->post('/settings', ['motis_base_url' => 'http://192.168.1.10:8080'])
+            ->assertSessionHasErrors('motis_base_url');
+    }
+
+    public function test_rejects_localhost_base_urls(): void
+    {
+        $this->post('/settings', ['motis_base_url' => 'http://localhost:8080'])
+            ->assertSessionHasErrors('motis_base_url');
+    }
+
+    public function test_rejects_non_http_schemes(): void
+    {
+        $this->post('/settings', ['motis_base_url' => 'ftp://motis.example.com'])
+            ->assertSessionHasErrors('motis_base_url');
+    }
+
+    public function test_allows_private_base_urls_when_explicitly_enabled(): void
+    {
+        config(['sneakyroutes.allow_private_motis_base_urls' => true]);
+
+        $this->post('/settings', ['motis_base_url' => 'http://192.168.1.10:8080'])
+            ->assertRedirect(route('settings.edit'))
+            ->assertSessionHas('motis_base_url', 'http://192.168.1.10:8080');
+    }
+
     public function test_the_override_is_applied_to_the_config(): void
     {
         $this->withSession(['motis_base_url' => 'https://override.example.com/']);

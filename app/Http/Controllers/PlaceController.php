@@ -13,13 +13,15 @@ class PlaceController extends Controller
 {
     private const MIN_QUERY_LENGTH = 2;
 
+    private const MAX_QUERY_LENGTH = 200;
+
     private const TYPES = ['STOP', 'ADDRESS', 'PLACE'];
 
     public function __invoke(Request $request): JsonResponse
     {
         $query = trim((string) $request->query('q', ''));
 
-        if (mb_strlen($query) < self::MIN_QUERY_LENGTH) {
+        if (mb_strlen($query) < self::MIN_QUERY_LENGTH || mb_strlen($query) > self::MAX_QUERY_LENGTH) {
             return response()->json([]);
         }
 

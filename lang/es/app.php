@@ -76,6 +76,7 @@ return [
         'unhealthy' => 'inaccesible',
         'base_url' => 'URL base del servidor',
         'reset' => 'Restablecer valor por defecto',
+        'base_url_blocked' => 'Esta dirección de servidor no está permitida. Aquí solo se pueden introducir direcciones http(s) públicas.',
         'saved' => 'Ajustes guardados.',
         'language_heading' => 'Idioma',
     ],
