@@ -80,7 +80,7 @@ All configuration lives in `.env`:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `APP_NAME` | `sneaky-routes` | App name shown in the UI |
-| `APP_VERSION` | `0.1.0` | Version shown in the footer |
+| `APP_VERSION` | `0.2.0` | Version shown in the footer |
 | `MOTIS_BASE_URL` | `https://api.transitous.org` | MOTIS server used for all lookups |
 | `MOTIS_ALLOW_PRIVATE_BASE_URLS` | `false` | Allow private/loopback MOTIS base URLs on the settings page (local instances only) |
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'version' => env('APP_VERSION', '0.1.0'),
+    'version' => env('APP_VERSION', '0.2.0'),
 
     'repo_url' => 'https://github.com/lukas-bot-andre/sneaky-routes',
 
@@ -15,7 +15,7 @@ return [
     */
     'user_agent' => env(
         'MOTIS_USER_AGENT',
-        'sneaky-routes/'.env('APP_VERSION', '0.1.0').' (+https://github.com/lukas-bot-andre/sneaky-routes)',
+        'sneaky-routes/'.env('APP_VERSION', '0.2.0').' (+https://github.com/lukas-bot-andre/sneaky-routes)',
     ),
 
     /*
