@@ -3,7 +3,13 @@
     "name": "lukas-bot-andre/sneaky-routes",
     "type": "project",
     "description": "Open public transport routing app (trip search, departures, nearby stops) powered by MOTIS/Transitous, built with Laravel.",
-    "keywords": ["laravel", "motis", "transitous", "public-transport", "routing"],
+    "keywords": [
+        "laravel",
+        "motis",
+        "transitous",
+        "public-transport",
+        "routing"
+    ],
     "license": "AGPL-3.0-only",
     "require": {
         "php": "^8.3",
@@ -73,6 +79,9 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.3"
         }
     },
     "minimum-stability": "dev",
